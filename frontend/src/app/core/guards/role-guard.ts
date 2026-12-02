@@ -25,12 +25,6 @@ export const roleGuard = (allowedRoles: string[]): CanActivateFn => {
     try {
       const decodedToken = jwtDecode<TokenPayload>(token);
 
-      // const isExpired = decodedToken.exp * 1000 < Date.now();
-      // if (isExpired) {
-      //   localStorage.removeItem('jwtToken');
-      //   router.navigate(['/login']);
-      //   return false;
-      // }
 
       const hasRole = allowedRoles.some(role => decodedToken.role?.includes(role));
 
@@ -39,7 +33,7 @@ export const roleGuard = (allowedRoles: string[]): CanActivateFn => {
         return true;
       }
       notifications.showError('You do not have permission to view this page.');
-      router.navigate(['/dashboard']);
+      router.navigate(['/']);
       return false;
 
     } catch (error) {
